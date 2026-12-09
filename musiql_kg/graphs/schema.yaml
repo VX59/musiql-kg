@@ -1,0 +1,81 @@
+# Core classes and properties of musiql, and the Postgres objects they map to.
+# Documentation kept as data: the API reads it only for definitions (kg.term()).
+# Instance data (tracks, albums, artists, libraries) lives in Postgres, never here.
+
+classes:
+  Record:
+    table: music_repository
+    uri: "record:<22 chars>"
+    definition: One recorded track.
+  Album:
+    table: albums
+    uri: "album:<22 chars>"
+    definition: A release that groups tracks.
+  Artist:
+    table: artists
+    uri: "artist:<22 chars>"
+    definition: A person or group credited on tracks or albums.
+  Tag:
+    source: musiql-kg
+    uri: "tag:<category>/<slug>"
+    definition: A label describing how a track sounds or what its lyrics are about.
+  User:
+    table: users
+    definition: A musiql account.
+  Library:
+    table: libraries
+    identified_by: libraries.user_id
+    definition: >-
+      The tracks a user has added to their collection. One per user. Not the same as
+      what they have listened to (music_history).
+
+properties:
+  performedBy:
+    domain: Record
+    range: Artist
+    table: record_artist_association
+    definition: An artist credited on the track.
+  onAlbum:
+    domain: Record
+    range: Album
+    column: music_repository.album_uri
+    definition: The album the track appears on.
+  albumBy:
+    domain: Album
+    range: Artist
+    table: artist_album_association
+    definition: An artist credited on the album.
+  hasTag:
+    domain: Record
+    range: Tag
+    column: "music_repository.tags -> 'labels'"
+    definition: A tag the tagger assigned to the track.
+  ownsLibrary:
+    domain: User
+    range: Library
+    column: libraries.user_id
+    definition: The user's own library.
+  contains:
+    domain: Library
+    range: Record
+    table: libraries
+    definition: A track the user added, with /library/add. Removed with /library/remove.
+  released:
+    domain: Album
+    column: albums.release_date
+    definition: When the album came out. Not the same as era.
+  soundsLikeEra:
+    domain: Record
+    range: Tag
+    category: era
+    definition: The decade the track sounds like, whatever its release date.
+  similarTo:
+    domain: Record
+    range: Record
+    derived: track_embeddings cosine distance
+    definition: Tracks whose audio sounds alike.
+  followedBy:
+    domain: Record
+    range: Record
+    derived: per-user GraphAMP model
+    definition: A track a user tends to play after this one.

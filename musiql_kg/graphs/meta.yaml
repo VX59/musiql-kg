@@ -1,0 +1,154 @@
+# Bump `version` on every change to any graph. Bump `labels_version` when stored
+# values or scoring inputs change (README: When a change needs a rescore), then run
+# `python -m musiql_kg fingerprint`.
+version: 1
+labels_version: 1
+
+# Written by `python -m musiql_kg fingerprint`; don't edit by hand.
+# `published` lists every stored value tracks may carry.
+scoring:
+  labels_version: 1
+  fingerprint: 6392f19169a56af5
+  published:
+    style:
+    - trap
+    - drill
+    - street rap
+    - boom bap hip hop
+    - melodic rap
+    - cloud rap
+    - lo-fi hip hop
+    - R&B
+    - neo soul
+    - pop
+    - indie pop
+    - indie rock
+    - classic rock
+    - hard rock
+    - alternative rock
+    - funk rock
+    - punk rock
+    - metal
+    - house
+    - dubstep
+    - synthwave
+    - jazz
+    - funk
+    - folk
+    - country
+    - video game soundtrack
+    - chiptune
+    - orchestral film score
+    era:
+    - 1960s
+    - 1970s
+    - 1980s
+    - 1990s
+    - 2000s
+    - 2010s
+    - 2020s
+    vocals:
+    - hip hop rapping
+    - aggressive shouted rapping
+    - fast rapping
+    - melodic auto-tuned rapping
+    - rock singing
+    - pop singing
+    - soulful R&B singing
+    - falsetto singing
+    - a choir
+    - spoken word
+    mood:
+    - dark
+    - menacing
+    - aggressive
+    - angry
+    - sad
+    - melancholic
+    - nostalgic
+    - chill
+    - dreamy
+    - happy
+    - uplifting
+    - playful
+    - epic
+    - triumphant
+    - romantic
+    - eerie
+    - tense
+    - confident
+    energy:
+    - very calm
+    - laid back
+    - moderate energy
+    - high energy
+    - extremely intense
+    instruments:
+    - piano
+    - electric piano
+    - organ
+    - electric guitar
+    - distorted guitar
+    - acoustic guitar
+    - bass guitar
+    - synthesizer
+    - synth pads
+    - strings
+    - brass horns
+    - saxophone
+    - flute
+    - bells
+    - 8-bit chiptune sounds
+    drums:
+    - heavy 808 bass
+    - rapid trap hi-hats
+    - boom bap drums
+    - live rock drums
+    - a drum machine
+    - breakbeat drums
+    - ambient music without any drums
+    production:
+    - lo-fi
+    - polished
+    - raw
+    - atmospheric
+    - minimal
+    - sample-based
+    - live band
+    themes:
+    - money
+    - flexing wealth
+    - love
+    - heartbreak
+    - sex
+    - partying
+    - drugs
+    - violence
+    - street life
+    - struggle
+    - loyalty
+    - betrayal
+    - success
+    - ambition
+    - freedom
+    - escapism
+    - nostalgia
+    - faith
+    - family
+    - death
+    - mental health
+    - self-confidence
+    sentiment:
+    - positive
+    - negative
+    - mixed
+    - neutral
+    lyric_style:
+    - storytelling
+    - braggadocio
+    - introspective
+    - conversational
+    - romantic
+    - angry
+    - celebratory
+    - abstract

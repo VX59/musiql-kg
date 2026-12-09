@@ -1,0 +1,58 @@
+# Lyric tag categories, assigned by the LLM from the lyrics.
+#
+# Labels are exactly today's labels in tagging/labels.py. Definitions are for humans
+# for now; the lyric tagger's prompt doesn't use them yet (docs/knowledge-graph.md §7).
+# `related` means "close enough to stand in for it when a search finds nothing", so
+# opposites (loyalty / betrayal) are never related even though they co-occur.
+
+themes:
+  kind: lyric
+  max_labels: 3
+  definition: What the lyrics are about.
+  concepts:
+    money: {label: money, related: [flexing-wealth, success], definition: "Earning, needing or chasing money."}
+    flexing-wealth: {label: flexing wealth, related: [lyric_style/braggadocio], definition: "Showing off expensive things the narrator owns."}
+    love: {label: love, related: [mood/romantic], definition: "Being in love or wanting someone."}
+    heartbreak: {label: heartbreak, definition: "A relationship ending or love that hurts."}
+    sex: {label: sex, definition: "Sex and physical attraction."}
+    partying: {label: partying, related: [drugs], definition: "Going out, clubs, parties."}
+    drugs: {label: drugs, definition: "Using, selling or talking about drugs."}
+    violence: {label: violence, related: [street-life], definition: "Fighting, shooting, threats."}
+    street-life: {label: street life, related: [struggle], definition: "Life on the streets, hustling, the neighbourhood."}
+    struggle: {label: struggle, related: [mental-health], definition: "Hardship, poverty, getting through tough times."}
+    loyalty: {label: loyalty, definition: "Staying true to friends, family or crew."}
+    betrayal: {label: betrayal, definition: "Being crossed, lied to or abandoned."}
+    success: {label: success, related: [ambition], definition: "Having made it."}
+    ambition: {label: ambition, definition: "Wanting to make it, grinding, goals."}
+    freedom: {label: freedom, related: [escapism], definition: "Being free or breaking free."}
+    escapism: {label: escapism, definition: "Getting away from reality."}
+    nostalgia: {label: nostalgia, definition: "Looking back on the past."}
+    faith: {label: faith, definition: "God, religion, spirituality."}
+    family: {label: family, definition: "Parents, children, relatives."}
+    death: {label: death, definition: "Dying, loss, mortality."}
+    mental-health: {label: mental health, definition: "Depression, anxiety, inner struggles."}
+    self-confidence: {label: self-confidence, related: [success], definition: "Believing in yourself."}
+
+sentiment:
+  kind: lyric
+  max_labels: 1
+  definition: The overall sentiment of the lyrics.
+  concepts:
+    positive: {label: positive}
+    negative: {label: negative}
+    mixed: {label: mixed}
+    neutral: {label: neutral}
+
+lyric_style:
+  kind: lyric
+  max_labels: 2
+  definition: How the lyrics are written.
+  concepts:
+    storytelling: {label: storytelling, definition: "Tells a story with events and characters."}
+    braggadocio: {label: braggadocio, related: [celebratory], definition: "Boasting about oneself."}
+    introspective: {label: introspective, definition: "Looking inward at one's own thoughts and feelings."}
+    conversational: {label: conversational, definition: "Written like talking to someone."}
+    romantic: {label: romantic, definition: "Addressed to a lover."}
+    angry: {label: angry, definition: "Venting anger."}
+    celebratory: {label: celebratory, definition: "Celebrating a win or a good time."}
+    abstract: {label: abstract, related: [introspective], definition: "Impressionistic or surreal imagery."}

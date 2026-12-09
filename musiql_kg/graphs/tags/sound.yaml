@@ -1,0 +1,325 @@
+# Sound tag categories, scored by CLAP over the audio.
+#
+# Concept keys are ids (`style/<key>`); never change one once published.
+# Every scored concept's label is exactly today's label in tagging/labels.py, so
+# `stored` and `clap_text` both default to it and nothing needs rescoring.
+# Concepts with `scored: false` are abstract: not scored, never stored, expanded to
+# their narrower concepts by kg.expand().
+#
+# `related` means "close enough to stand in for it when a search finds nothing".
+# Write each link once; the SDK makes it symmetric. Links into another category
+# (`drums/heavy-808-bass`) are recorded but not used by the fallback.
+
+style:
+  kind: sound
+  definition: The genre or style the track sounds like.
+  clap_templates: ["{} music", "a {} song"]
+  concepts:
+    # --- abstract parents ---
+    hip-hop:
+      label: hip hop
+      scored: false
+      definition: Rap-centred music in any of its sub-styles.
+    rock:
+      label: rock
+      scored: false
+      definition: Guitar-driven band music in any of its sub-styles.
+    soul-and-r-and-b:
+      label: soul and R&B
+      scored: false
+      definition: Smooth, vocal-led soul and rhythm and blues.
+    electronic:
+      label: electronic
+      scored: false
+      definition: Music built mainly from synthesizers and drum machines.
+    soundtrack:
+      label: soundtrack
+      scored: false
+      definition: Music written for films or video games.
+
+    # --- scored, in tagging/labels.py order ---
+    trap:
+      label: trap
+      broader: [hip-hop]
+      related: [drill, street-rap, drums/heavy-808-bass, drums/rapid-trap-hi-hats]
+      definition: Southern hip hop with 808 bass, rapid hi-hats and dark synths.
+    drill:
+      label: drill
+      broader: [hip-hop]
+      related: [street-rap, mood/menacing]
+      definition: Dark, menacing rap over sliding 808s and stuttering drums.
+    street-rap:
+      label: street rap
+      broader: [hip-hop]
+      related: [boom-bap-hip-hop]
+      definition: Rap about street life, hard-edged and lyric-focused.
+    boom-bap-hip-hop:
+      label: boom bap hip hop
+      broader: [hip-hop]
+      related: [lo-fi-hip-hop, drums/boom-bap-drums, production/sample-based]
+      definition: Sample-based hip hop with punchy kick and snare drums, 90s style.
+    melodic-rap:
+      label: melodic rap
+      broader: [hip-hop]
+      related: [cloud-rap, trap, r-and-b, vocals/melodic-auto-tuned-rapping]
+      definition: Rap delivered half-sung, with catchy melodies.
+    cloud-rap:
+      label: cloud rap
+      broader: [hip-hop]
+      related: [lo-fi-hip-hop, mood/dreamy, production/atmospheric]
+      definition: Hazy, dreamy rap over spacious, washed-out beats.
+    lo-fi-hip-hop:
+      label: lo-fi hip hop
+      broader: [hip-hop]
+      related: [production/lo-fi]
+      definition: Mellow, dusty instrumental hip hop beats.
+    r-and-b:
+      label: R&B
+      broader: [soul-and-r-and-b]
+      related: [neo-soul]
+      definition: Contemporary rhythm and blues, smooth and vocal-led.
+    neo-soul:
+      label: neo soul
+      broader: [soul-and-r-and-b]
+      related: [jazz, funk]
+      definition: Soul with jazz and hip hop influences, warm and live-sounding.
+    pop:
+      label: pop
+      related: [indie-pop]
+      definition: Mainstream, hook-driven popular music.
+    indie-pop:
+      label: indie pop
+      broader: [pop]
+      related: [indie-rock, synthwave]
+      definition: Pop with an independent, lighter or quirkier sound.
+    indie-rock:
+      label: indie rock
+      broader: [rock]
+      related: [alternative-rock]
+      definition: Independent guitar rock, often jangly or lo-fi.
+    classic-rock:
+      label: classic rock
+      broader: [rock]
+      related: [hard-rock, funk-rock, era/1970s]
+      definition: Rock in the style of the late 60s to early 80s.
+    hard-rock:
+      label: hard rock
+      broader: [rock]
+      related: [metal, punk-rock]
+      definition: Loud, heavy, riff-driven rock.
+    alternative-rock:
+      label: alternative rock
+      broader: [rock]
+      related: [punk-rock]
+      definition: Rock outside the mainstream, as in 90s alternative.
+    funk-rock:
+      label: funk rock
+      broader: [rock, funk]
+      definition: Rock built on funk grooves and slap bass.
+    punk-rock:
+      label: punk rock
+      broader: [rock]
+      related: [production/raw]
+      definition: Fast, raw, short rock songs.
+    metal:
+      label: metal
+      broader: [rock]
+      related: [instruments/distorted-guitar]
+      definition: Very heavy, distorted, aggressive rock.
+    house:
+      label: house
+      broader: [electronic]
+      related: [dubstep, synthwave]
+      definition: Four-on-the-floor electronic dance music.
+    dubstep:
+      label: dubstep
+      broader: [electronic]
+      definition: Electronic music with heavy wobbling bass and half-time drops.
+    synthwave:
+      label: synthwave
+      broader: [electronic]
+      related: [chiptune, era/1980s, instruments/synthesizer]
+      definition: Retro electronic music in the style of 80s film soundtracks.
+    jazz:
+      label: jazz
+      related: [funk]
+      definition: Improvised, swing- or groove-based music with rich harmony.
+    funk:
+      label: funk
+      definition: Groove-centred music with syncopated bass and rhythm guitar.
+    folk:
+      label: folk
+      related: [country, instruments/acoustic-guitar]
+      definition: Acoustic, song-focused traditional or singer-songwriter music.
+    country:
+      label: country
+      definition: American country music with twangy guitars and storytelling.
+    video-game-soundtrack:
+      label: video game soundtrack
+      broader: [soundtrack]
+      related: [chiptune, orchestral-film-score]
+      definition: Music written for or sounding like a video game.
+    chiptune:
+      label: chiptune
+      broader: [electronic]
+      related: [instruments/8-bit-chiptune-sounds]
+      definition: Music made from retro game-console sound chips.
+    orchestral-film-score:
+      label: orchestral film score
+      broader: [soundtrack]
+      related: [instruments/strings, mood/epic]
+      definition: Orchestral music written for film.
+
+era:
+  kind: sound
+  definition: The decade a track SOUNDS like, whatever its release date.
+  clap_templates: ["music that sounds like the {}", "a song from the {}"]
+  concepts:
+    1960s: {label: 1960s, related: [1970s], definition: "Sounds like the 1960s."}
+    1970s: {label: 1970s, related: [1980s], definition: "Sounds like the 1970s."}
+    1980s: {label: 1980s, related: [1990s], definition: "Sounds like the 1980s."}
+    1990s: {label: 1990s, related: [2000s], definition: "Sounds like the 1990s."}
+    2000s: {label: 2000s, related: [2010s], definition: "Sounds like the 2000s."}
+    2010s: {label: 2010s, related: [2020s], definition: "Sounds like the 2010s."}
+    2020s: {label: 2020s, definition: "Sounds like the 2020s."}
+
+vocals:
+  kind: sound
+  definition: The vocal style. Not tagged on instrumentals.
+  clap_templates: ["{}", "a song with {}"]
+  concepts:
+    rapping:
+      label: rapping
+      scored: false
+      definition: Any rapped vocal delivery.
+    singing:
+      label: singing
+      scored: false
+      definition: Any sung vocal delivery.
+    hip-hop-rapping:
+      label: hip hop rapping
+      broader: [rapping]
+      related: [fast-rapping, spoken-word]
+      definition: Standard rapped vocals.
+    aggressive-shouted-rapping:
+      label: aggressive shouted rapping
+      broader: [rapping]
+      related: [hip-hop-rapping, mood/aggressive]
+      definition: Loud, shouted, aggressive rap delivery.
+    fast-rapping:
+      label: fast rapping
+      broader: [rapping]
+      definition: Rapid-fire rap delivery.
+    melodic-auto-tuned-rapping:
+      label: melodic auto-tuned rapping
+      broader: [rapping, singing]
+      related: [hip-hop-rapping]
+      definition: Half-sung rap with auto-tune.
+    rock-singing:
+      label: rock singing
+      broader: [singing]
+      related: [pop-singing]
+      definition: Rock vocals, from clean to gritty.
+    pop-singing:
+      label: pop singing
+      broader: [singing]
+      related: [soulful-r-and-b-singing]
+      definition: Clean, polished pop vocals.
+    soulful-r-and-b-singing:
+      label: soulful R&B singing
+      broader: [singing]
+      related: [falsetto-singing]
+      definition: Expressive, melismatic soul and R&B vocals.
+    falsetto-singing:
+      label: falsetto singing
+      broader: [singing]
+      definition: High, breathy falsetto vocals.
+    a-choir:
+      label: a choir
+      broader: [singing]
+      definition: Many voices singing together.
+    spoken-word:
+      label: spoken word
+      definition: Spoken rather than sung or rapped.
+
+mood:
+  kind: sound
+  definition: The feeling the music gives off.
+  clap_templates: ["a {} song", "music that sounds {}"]
+  concepts:
+    dark: {label: dark, related: [menacing, eerie], definition: "Gloomy and ominous."}
+    menacing: {label: menacing, related: [aggressive, tense], definition: "Threatening, like something bad is coming."}
+    aggressive: {label: aggressive, related: [angry], definition: "Forceful and hostile."}
+    angry: {label: angry, related: [lyric_style/angry], definition: "Full of rage."}
+    sad: {label: sad, related: [melancholic], definition: "Unhappy, sorrowful."}
+    melancholic: {label: melancholic, related: [nostalgic], definition: "Wistful, quietly sad."}
+    nostalgic: {label: nostalgic, related: [themes/nostalgia], definition: "Longing for the past."}
+    chill: {label: chill, related: [dreamy, energy/laid-back], definition: "Relaxed and easygoing."}
+    dreamy: {label: dreamy, related: [romantic], definition: "Soft, floaty and hazy."}
+    happy: {label: happy, related: [uplifting, playful], definition: "Cheerful and bright."}
+    uplifting: {label: uplifting, related: [triumphant], definition: "Inspiring, lifts you up."}
+    playful: {label: playful, definition: "Fun, light and bouncy."}
+    epic: {label: epic, related: [triumphant], definition: "Huge, grand and cinematic."}
+    triumphant: {label: triumphant, related: [confident], definition: "Victorious and celebratory."}
+    romantic: {label: romantic, related: [themes/love], definition: "Tender and loving."}
+    eerie: {label: eerie, related: [tense], definition: "Strange and unsettling."}
+    tense: {label: tense, definition: "Anxious, suspenseful."}
+    confident: {label: confident, related: [lyric_style/braggadocio], definition: "Self-assured, swaggering."}
+
+energy:
+  kind: sound
+  definition: How intense the music is, from very calm to extremely intense.
+  clap_templates: ["{} music", "a song with {}"]
+  concepts:
+    very-calm: {label: very calm, related: [laid-back], definition: "Almost still; sleep or meditation music."}
+    laid-back: {label: laid back, related: [moderate-energy], definition: "Relaxed, unhurried."}
+    moderate-energy: {label: moderate energy, related: [high-energy], definition: "Neither calm nor intense."}
+    high-energy: {label: high energy, related: [extremely-intense], definition: "Driving and energetic."}
+    extremely-intense: {label: extremely intense, definition: "As hard and loud as music gets."}
+
+instruments:
+  kind: sound
+  definition: Instruments that stand out in the mix.
+  clap_templates: ["music featuring {}", "a song with {}"]
+  concepts:
+    piano: {label: piano, related: [electric-piano]}
+    electric-piano: {label: electric piano, related: [organ], definition: "Rhodes or Wurlitzer-style keys."}
+    organ: {label: organ}
+    electric-guitar: {label: electric guitar, related: [distorted-guitar, acoustic-guitar]}
+    distorted-guitar: {label: distorted guitar, definition: "Overdriven, crunchy guitar."}
+    acoustic-guitar: {label: acoustic guitar}
+    bass-guitar: {label: bass guitar}
+    synthesizer: {label: synthesizer, related: [synth-pads, 8-bit-chiptune-sounds]}
+    synth-pads: {label: synth pads, definition: "Sustained, atmospheric synth chords."}
+    strings: {label: strings, definition: "Violins, cellos and other bowed strings."}
+    brass-horns: {label: brass horns, related: [saxophone], definition: "Trumpets, trombones and other brass."}
+    saxophone: {label: saxophone}
+    flute: {label: flute}
+    bells: {label: bells, definition: "Bells, chimes or glockenspiel."}
+    8-bit-chiptune-sounds: {label: 8-bit chiptune sounds, definition: "Retro game-console bleeps."}
+
+drums:
+  kind: sound
+  definition: The drums and beat.
+  clap_templates: ["music with {}", "a beat with {}"]
+  concepts:
+    heavy-808-bass: {label: heavy 808 bass, related: [rapid-trap-hi-hats, a-drum-machine], definition: "Booming, sustained 808 bass kicks."}
+    rapid-trap-hi-hats: {label: rapid trap hi-hats, definition: "Fast rolling hi-hats, as in trap."}
+    boom-bap-drums: {label: boom bap drums, related: [breakbeat-drums], definition: "Punchy sampled kick and snare, 90s hip hop style."}
+    live-rock-drums: {label: live rock drums, definition: "A drummer playing a real kit."}
+    a-drum-machine: {label: a drum machine, definition: "Programmed electronic drums."}
+    breakbeat-drums: {label: breakbeat drums, definition: "Chopped, syncopated drum breaks."}
+    no-drums: {label: ambient music without any drums, definition: "No drums or beat at all."}
+
+production:
+  kind: sound
+  definition: How the track was recorded and produced.
+  clap_templates: ["{} production", "a {} recording"]
+  concepts:
+    lo-fi: {label: lo-fi, related: [raw, sample-based], definition: "Deliberately dusty, muffled or tape-like."}
+    polished: {label: polished, definition: "Clean, glossy, professional."}
+    raw: {label: raw, related: [live-band], definition: "Rough and unprocessed."}
+    atmospheric: {label: atmospheric, related: [minimal], definition: "Spacious, reverb-heavy, immersive."}
+    minimal: {label: minimal, definition: "Sparse, with few elements."}
+    sample-based: {label: sample-based, definition: "Built from samples of other recordings."}
+    live-band: {label: live band, definition: "Played by musicians together rather than programmed."}
