@@ -41,7 +41,7 @@ def load(path: str | os.PathLike | None = None) -> KnowledgeGraph:
     """The bundled graphs, parsed and validated once per process.
 
     Pass a directory (with meta.yaml, schema.yaml and tags/) to load other graphs, e.g.
-    edits being tried on the ComfyUI bench; those are read fresh on every call.
+    edits being tried before committing; those are read fresh on every call.
     Raises KGError listing every problem if the graphs are invalid.
     """
     if path is None:

@@ -1,7 +1,7 @@
 # Bump `version` on every change to any graph. Bump `labels_version` when stored
 # values or scoring inputs change (README: When a change needs a rescore), then run
 # `python -m musiql_kg fingerprint`.
-version: 1
+version: 2
 labels_version: 1
 
 # Written by `python -m musiql_kg fingerprint`; don't edit by hand.

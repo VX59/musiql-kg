@@ -201,7 +201,7 @@ kg = load()  # bundled graphs, parsed and validated once per process
 kg.version, kg.labels_version  # ints from meta.yaml
 ```
 
-`load()` returns the bundled graphs, parsed and validated once per process. `load(path)` reads a directory (with `meta.yaml`, `schema.yaml` and `tags/`) fresh on every call, for tests or for trying edits on the ComfyUI bench. Both raise `KGError` if the graphs are invalid, and its `.errors` lists every problem. `load()` checks structure only. The scoring record is checked by `python -m musiql_kg check` and the tests, so a stale fingerprint can't take the API down. The SDK is read-only and pure Python: importing it pulls in no torch, no SQLAlchemy and no LLM client.
+`load()` returns the bundled graphs, parsed and validated once per process. `load(path)` reads a directory (with `meta.yaml`, `schema.yaml` and `tags/`) fresh on every call, for tests or for trying edits before committing. Both raise `KGError` if the graphs are invalid, and its `.errors` lists every problem. `load()` checks structure only. The scoring record is checked by `python -m musiql_kg check` and the tests, so a stale fingerprint can't take the API down. The SDK is read-only and pure Python: importing it pulls in no torch, no SQLAlchemy and no LLM client.
 
 ### Categories and concepts
 
@@ -263,16 +263,21 @@ python -m musiql_kg fingerprint    # recompute and write scoring_fingerprint
 
 ## Using it from the main repo
 
-The main repo includes this repo as a submodule at `musiql-kg/` and installs it as a package:
+The main repo includes this repo as a submodule at `musiql-kg/` and installs it as a uv workspace member:
 
 ```toml
 # musiql/pyproject.toml
 [project]
 dependencies = [..., "musiql-kg"]
 
+[tool.uv.workspace]
+members = ["musiql-kg"]
+
 [tool.uv.sources]
-musiql-kg = { path = "musiql-kg", editable = true }
+musiql-kg = { workspace = true, editable = true }
 ```
+
+The Docker images copy `pyproject.toml`, `README.md` and `musiql_kg/` and `pip install` them.
 
 The submodule commit pins the graph version. To pick up changes, run `git submodule update --remote musiql-kg`, commit the pointer, and follow the rescore table above if `labels_version` changed.
 
