@@ -10,6 +10,8 @@
 # Write each link once; the SDK makes it symmetric. Links into another category
 # (`drums/heavy-808-bass`) are not used by the fallback; the nl-search agent reads
 # them through its explore_tags tool to get from a feel to the tags that carry it.
+# Don't link energy to style: the 4B model swaps linked genres in for the one the
+# user named ("cardio hard rock" came back as house and dubstep).
 
 style:
   kind: sound
@@ -273,10 +275,10 @@ energy:
   clap_templates: ["{} music", "a song with {}"]
   concepts:
     very-calm: {label: very calm, related: [laid-back, drums/no-drums, production/atmospheric, production/minimal], definition: "Almost still; sleep or meditation music."}
-    laid-back: {label: laid back, related: [moderate-energy, style/lo-fi-hip-hop, production/lo-fi], definition: "Relaxed, unhurried."}
+    laid-back: {label: laid back, related: [moderate-energy, production/lo-fi], definition: "Relaxed, unhurried."}
     moderate-energy: {label: moderate energy, related: [high-energy], definition: "Neither calm nor intense."}
-    high-energy: {label: high energy, related: [extremely-intense, mood/uplifting, mood/triumphant, mood/confident, drums/breakbeat-drums, style/house, style/dubstep, style/trap, style/punk-rock], definition: "Driving and energetic."}
-    extremely-intense: {label: extremely intense, related: [mood/aggressive, mood/angry, style/metal, style/hard-rock, vocals/aggressive-shouted-rapping], definition: "As hard and loud as music gets."}
+    high-energy: {label: high energy, related: [extremely-intense, mood/uplifting, mood/triumphant, mood/confident, drums/breakbeat-drums], definition: "Driving and energetic."}
+    extremely-intense: {label: extremely intense, related: [mood/aggressive, mood/angry, vocals/aggressive-shouted-rapping], definition: "As hard and loud as music gets."}
 
 instruments:
   kind: sound
